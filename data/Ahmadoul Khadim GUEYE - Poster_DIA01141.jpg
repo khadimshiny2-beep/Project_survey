@@ -1,0 +1,37 @@
+Project Survey - Prediction du prix de la RAM en fonction de ses caracteristiques
+Ahmadoul Khadim Gueye—  Cours d'Analyse et Algèbre Linéaire avec Numpy I — 2025/2026
+1. Motivation
+Le prix de la RAM a beaucoup augmente ces derniers temps a cause de l’IA. Je voulais donc etudier les caracteristiques qui font varier encore plus le prix des barretes de RAM.
+Code source et ficher csv : https://github.com/khadimshiny2-beep/Project_survey
+
+2. Question de recherche
+« Peut-on prédire le prix d'une barrette de RAM ($) à partir de sa rapidité (MHz), sa latence premier mot (ns) et sa latence CAS (CL) ? » 
+3. Méthode
+Le modèle de régression linéaire s'écrit, sous forme matricielle :
+ŷ = Xb · θ
+où Xb est la matrice des observations (avec colonne de biais), θ le vecteur des paramètres et ŷ les valeurs prédites. Les paramètres optimaux sont obtenus directement grâce à l'Équation Normale :
+θ* = (XbTXb)-1 XbT y
+
+
+y = Prix de la barrette RAM (en $)
+x₁ = Rapidité (MHz)
+x₂ = First Word Latency (ns)
+x₃ = CAS Latency (CL)
+
+
+4. Données
+Source : [Kaggle/Google Dataset]    —    Nombre d'observations : 13 912 entrées brutes · 1 885 observations avec prix renseigné (> 0 $)
+[ Scatterplot illustrant 2 variables clés ]
+5. Résultats
+Valeurs réelles vs valeurs prédites
+[ Scatterplot : y réel (axe x) vs ŷ prédit (axe y), avec la droite y = ŷ en pointillé ]
+Coefficients estimés θ*
+
+Qualité du modèle
+6. Limites et perspectives
+Variables manquantes importantes : capacité totale (GB), type de RAM (DDR4/DDR5), marque — qui influencent fortement le prix
+Le R² de 0.295 montre que le modèle linéaire capture seulement 29.5% de la variance : une relation non linéaire est probable
+Forte dispersion des prix (min $6 → max $10 440) : un modèle log-linéaire (prédire log(prix)) serait plus adapté
+Amélioration future : ajouter la capacité GB, le type DDR, tester la régression polynomiale ou un modèle log-linéaire
+
+1
