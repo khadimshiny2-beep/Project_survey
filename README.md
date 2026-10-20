@@ -4,7 +4,7 @@ Projet réalisé dans le cadre du cours **Analyse et Algèbre Linéaire avec Num
 
 L'objectif est de savoir si l'on peut prédire le prix d'une barrette de RAM à partir de quelques caractéristiques techniques, en utilisant une **régression linéaire multiple** implémentée à la main avec NumPy (sans scikit-learn), via l'**Équation Normale**.
 
-![Poster du projet](docs/poster.png)
+![Poster du projet](data/poster.png)
 
 ## Motivation
 
@@ -21,7 +21,7 @@ Le prix de la RAM a fortement augmenté ces derniers temps, notamment à cause d
 - **Colonnes utilisées** :
 
 | Variable | Colonne d'origine | Rôle |
-|----------|-------------------|------|
+| ---------- | ------------------- | ------ |
 | `Price` | `Price` (ex. `$273.99`) | Variable cible `y` |
 | `Speed_MHz` | `Speed` (ex. `DDR5-6000`) | `x₁` |
 | `FWL` | `First Word Latency` (ex. `12 ns`) | `x₂` |
@@ -59,7 +59,7 @@ Les données sont séparées en **80 % d'entraînement / 20 % de test** (`np.ran
 ### Coefficients estimés θ*
 
 | Paramètre | Valeur | Interprétation |
-|-----------|--------|----------------|
+| ----------- | -------- | ---------------- |
 | θ₀ | +196.53 $ | Prix de base prédit lorsque toutes les variables sont nulles |
 | θ₁ | +65.46 | Plus la RAM est rapide, plus le prix augmente |
 | θ₂ | −43.11 $/ns | Une latence premier mot plus élevée fait baisser le prix |
@@ -104,15 +104,20 @@ Project_survey/
 ## Exécution
 
 1. Cloner le dépôt :
+
    ```bash
+    cd Project_survey
    git clone https://github.com/khadimshiny2-beep/Project_survey.git
-   cd Project_survey
-   ```
+      ```
+
 2. Installer les dépendances :
+
    ```bash
    pip install numpy pandas matplotlib jupyter
    ```
+
 3. Ouvrir le notebook :
+
    ```bash
    jupyter notebook project_survey.ipynb
    ```
