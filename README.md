@@ -4,7 +4,7 @@ Projet réalisé dans le cadre du cours **Analyse et Algèbre Linéaire avec Num
 
 L'objectif est de savoir si l'on peut prédire le prix d'une barrette de RAM à partir de quelques caractéristiques techniques, en utilisant une **régression linéaire multiple** implémentée à la main avec NumPy (sans scikit-learn), via l'**Équation Normale**.
 
-![Poster du projet](data/poster.png)
+![Poster du projet](docs/poster.png)
 
 ## Motivation
 
@@ -20,12 +20,12 @@ Le prix de la RAM a fortement augmenté ces derniers temps, notamment à cause d
 - **13 912 entrées brutes**, dont **1 885 observations exploitables** (prix renseigné et strictement positif, sans valeur manquante sur les variables du modèle)
 - **Colonnes utilisées** :
 
-| Variable | Colonne d'origine | Rôle |
-| ---------- | ------------------- | ------ |
-| `Price` | `Price` (ex. `$273.99`) | Variable cible `y` |
-| `Speed_MHz` | `Speed` (ex. `DDR5-6000`) | `x₁` |
-| `FWL` | `First Word Latency` (ex. `12 ns`) | `x₂` |
-| `CAS` | `CAS Latency` | `x₃` |
+| Variable      | Colonne d'origine                      | Rôle                |
+| ------------- | -------------------------------------- | -------------------- |
+| `Price`     | `Price` (ex. `$273.99`)            | Variable cible `y` |
+| `Speed_MHz` | `Speed` (ex. `DDR5-6000`)          | `x₁`              |
+| `FWL`       | `First Word Latency` (ex. `12 ns`) | `x₂`              |
+| `CAS`       | `CAS Latency`                        | `x₃`              |
 
 Les colonnes texte (`Price`, `Speed`, `First Word Latency`) sont nettoyées et converties en valeurs numériques dans le notebook.
 
@@ -58,19 +58,19 @@ Les données sont séparées en **80 % d'entraînement / 20 % de test** (`np.ran
 
 ### Coefficients estimés θ*
 
-| Paramètre | Valeur | Interprétation |
-| ----------- | -------- | ---------------- |
-| θ₀ | +196.53 $ | Prix de base prédit lorsque toutes les variables sont nulles |
-| θ₁ | +65.46 | Plus la RAM est rapide, plus le prix augmente |
-| θ₂ | −43.11 $/ns | Une latence premier mot plus élevée fait baisser le prix |
-| θ₃ | +19.03 $/CL | Une CAS latency plus élevée augmente légèrement le prix |
+| Paramètre | Valeur       | Interprétation                                               |
+| ---------- | ------------ | ------------------------------------------------------------- |
+| θ₀       | +196.53 $    | Prix de base prédit lorsque toutes les variables sont nulles |
+| θ₁       | +65.46       | Plus la RAM est rapide, plus le prix augmente                 |
+| θ₂       | −43.11 $/ns | Une latence premier mot plus élevée fait baisser le prix    |
+| θ₃       | +19.03 $/CL  | Une CAS latency plus élevée augmente légèrement le prix   |
 
 ### Qualité du modèle
 
-| Métrique | Entraînement | Test |
-|----------|--------------|------|
-| RMSE | 460.62 $ | 375.01 $ |
-| R² | 0.2883 | 0.3219 |
+| Métrique | Entraînement | Test     |
+| --------- | ------------- | -------- |
+| RMSE      | 460.62 $      | 375.01 $ |
+| R²       | 0.2883        | 0.3219   |
 
 En moyenne, le modèle se trompe d'environ **375 $** sur ses prédictions et explique environ **32 %** de la variance du prix sur l'ensemble de test.
 
@@ -92,8 +92,7 @@ En moyenne, le modèle se trompe d'environ **375 $** sur ses prédictions et exp
 Project_survey/
 ├── data/
 │   └── RamData.csv              # Jeu de données
-├── docs/
-│   ├── poster.pdf               # Poster de présentation
+├── docs/           # Poster de présentation
 │   ├── poster.png
 │   └── resultats_regression.png
 ├── project_survey.ipynb         # Notebook : nettoyage, modèle, évaluation
@@ -108,14 +107,12 @@ Project_survey/
    ```bash
     cd Project_survey
    git clone https://github.com/khadimshiny2-beep/Project_survey.git
-      ```
-
+   ```
 2. Installer les dépendances :
 
    ```bash
    pip install numpy pandas matplotlib jupyter
    ```
-
 3. Ouvrir le notebook :
 
    ```bash
