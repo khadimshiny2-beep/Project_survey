@@ -121,6 +121,8 @@ Project_survey/
 
 Le notebook charge le CSV depuis GitHub ; pour l'utiliser hors ligne, remplacer l'URL par le chemin local `data/RamData.csv`.
 
+Vous pouvez aussi avoir une meilleure idee du projet en checkant le fichier. pptx dans le projet
+
 ## Technologies
 
 Python · NumPy · pandas · Matplotlib
